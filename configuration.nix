@@ -94,6 +94,12 @@ environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
 };
 
+#Add a shell alias to automate rebuilding
+environment.shellAliases = {
+  nix-switch = "sudo nixos-rebuild switch -I nixos-config=$HOME/nixos-config/configuration.nix";
+};
+
+
 #home manager config
 home-manager.useGlobalPkgs = true;
 home-manager.useUserPackages = true;
