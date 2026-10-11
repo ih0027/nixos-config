@@ -135,7 +135,10 @@ environment.systemPackages = with pkgs; [
     git
     vscode
     nixfmt
-    python3
+    (pkgs.python3.withPackages (python-pkgs: with python-pkgs; [
+      # select Python packages here
+      dbus
+    ]))
 
     #School
     libreoffice
