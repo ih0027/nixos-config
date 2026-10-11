@@ -140,6 +140,7 @@ environment.systemPackages = with pkgs; [
       # select Python packages here
       dbus-python
       openssl
+      certifi
     ]))
 
     #School
