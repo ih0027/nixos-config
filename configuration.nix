@@ -144,10 +144,10 @@ environment.systemPackages = with pkgs; [
     # Check argument for stability status
     case "$1" in
       stable|--stable|-s)
-        stability_note="[STABLE]"
+        stability_note="[STABLE] - "
         ;;
       *)
-        stability_note="[Update]"
+        stability_note=""
         ;;
     esac
 
@@ -160,7 +160,7 @@ environment.systemPackages = with pkgs; [
       timestamp=$(date '+%Y-%m-%d %H:%M')
       
       git add .
-      git commit -m "$stability_note - $current_gen ($timestamp)"
+      git commit -m "$stability_note$current_gen ($timestamp)"
     else
       echo "Rebuild failed. Commit aborted."
       exit 1
