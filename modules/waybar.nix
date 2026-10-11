@@ -94,7 +94,10 @@ in
             on-charging = "notify-send -u normal 'Power Switch' Charging'";
           };
           format = "{icon} {capacity}%";
-          format-icons = ["  " "  " "  " "  " "  " "  " "  " "  " "  " "  "];
+          format-charging = " {capacity}%";
+          format-plugged = " {capacity}%";
+          format-alt = "{icon} {time}";
+          format-icons = ["" "" "" "" ""];
           max-length = 25;
         };
 
