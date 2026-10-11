@@ -3,7 +3,7 @@
   enable = true;
 
   loginShellInit = ''
-    if test -z "$DISPLAY" -a "$XDG_VTNR" = 1; exec Hyprland; end
+    if test -z "$DISPLAY" -a "$XDG_VTNR" = 1; exec start-hyprland; end
   '';
 
   # Native Key-Value Aliases (Nix automatically generates these safely)
