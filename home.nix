@@ -8,6 +8,12 @@
 
   home.packages = with pkgs; [  ];
 
+  programs.starship = {
+  enable = true;
+  enableFishIntegration = true;
+};
+
+
   # programs.git = {
   #   enable = true;
   #   userName = "Alex Developer";
