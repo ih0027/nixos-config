@@ -107,6 +107,7 @@ home-manager.users.ihershhorn = import ./home.nix;
 environment.systemPackages = with pkgs; [
     sbctl #Used for secure boot config    
     lon
+    eza #ls replacement
 
     #Used to configure hyprland from configuration.nix
     home-manager
