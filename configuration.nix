@@ -166,6 +166,37 @@ environment.systemPackages = with pkgs; [
       exit 1
     fi
   '')
+
+  #Command to automate rolling back configs
+  (writeShellScriptBin "nix-rollback" ''
+  # Navigate to your config directory
+  cd "$HOME/nixos-config" || exit 1
+
+  echo "Searching for the last stable configuration..."
+
+  # Find the most recent commit with STABLE in its message
+  stable_commit=$(git log --all --grep='STABLE' -i -n 1 --format='%H')
+
+  if [ -z "$stable_commit" ]; then
+    echo "No stable commit found. Aborting."
+    exit 1
+  fi
+
+  echo "Found stable commit:"
+  git log -1 --format='%h %s' "$stable_commit"
+
+  # Restore the configuration to that commit
+  echo "Rolling back configuration..."
+  git reset --hard "$stable_commit" || exit 1
+
+  echo "Rebuilding NixOS..."
+  if sudo nixos-rebuild switch -I nixos-config=./configuration.nix; then
+    echo "Rollback successful!"
+  else
+    echo "Rebuild failed. Your Git config is still at the stable commit."
+    exit 1
+  fi
+'')
  ];
 
 programs.nix-ld.enable = true;
