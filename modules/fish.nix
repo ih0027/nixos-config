@@ -2,11 +2,12 @@
   programs.fish = {
   enable = true;
 
-  #Auto launch hyprland
   loginShellInit = ''
-    if test -z "$DISPLAY" -a "$XDG_VTNR" = 1
-      exec Hyprland
-    fi
+    if status is-login
+      if test -z "$DISPLAY" -a "$XDG_VTNR" = 1
+        exec Hyprland
+      fi
+    end
   '';
 
   # Native Key-Value Aliases (Nix automatically generates these safely)
