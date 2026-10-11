@@ -198,7 +198,7 @@ environment.systemPackages = with pkgs; [
 
   echo "Rebuilding NixOS..."
   if sudo nixos-rebuild switch -I nixos-config=./configuration.nix; then
-    echo "Rollback successful!"
+    echo "Rollback successful"
   else
     echo "Rebuild failed. Your Git config is still at the stable commit."
     exit 1
