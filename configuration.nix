@@ -240,11 +240,15 @@ nix.gc = {
   options = "--delete-older-than 30d";
 };
 
-#Configure swap and hybernation
+#Configure swap and hibernate
 swapDevices = [{
   device = "/var/lib/swapfile";
   size = 32 * 1024;
 }];
+
+systemd.sleep.settings.Sleep = {
+  HibernateDelaySec = "1h";
+};
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
