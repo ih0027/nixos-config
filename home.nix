@@ -13,6 +13,16 @@
     nerd-fonts.jetbrains-mono 
    ];
 
+   programs.zsh = {
+      enable = true;
+      loginExtra = ''
+        if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
+          exec Hyprland
+        fi
+      '';
+    };
+
+
   fonts.fontconfig.enable = true;
 
 
