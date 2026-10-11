@@ -68,7 +68,6 @@ hl.monitor({
 local terminal    = "kitty"
 local fileManager = "nemo"
 local menu        = "rofi -show drun"
-local browser     = ""
 
 
 -------------------
