@@ -3,6 +3,7 @@
   imports = [
     ./modules/waybar.nix
     ./modules/starship.nix
+    ./modules/fish.nix
   ];
   
   home.stateVersion = "25.11";
