@@ -222,6 +222,9 @@ programs.nm-applet.enable = true;
 #Config for nemo
 services.gvfs.enable = true;
 
+#Automate store optimization
+nix.optimise.automatic = true;
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   # environment.systemPackages = with pkgs; [
