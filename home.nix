@@ -1,5 +1,9 @@
 # /etc/nixos/home.nix
 { pkgs, ... }: {
+  imports = [
+    ./modules/waybar.nix
+  ];
+  
   home.stateVersion = "25.11";
 
   home.packages = with pkgs; [  ];
@@ -9,25 +13,6 @@
   #   userName = "Alex Developer";
   #   userEmail = "alex@example.com";
   # };
-
-  # Configure waybar
-  programs.waybar = {
-    enable = true;
-    systemd = {
-        enable = true;
-        targets = ["hyprland-session.target"];
-    };
-    settings = {
-      mainBar = {
-        layer = "top";
-        position = "top"; # Places the bar at the top of the screen
-        height = 30;
-        modules-left = [ "hyprland/workspaces" "hyprland/mode" ];
-        modules-center = [ "clock" ];
-        modules-right = [ "network" "cpu" "memory" "battery" "tray" ];
-      };
-    };
-  };
 
   # Configure desktop 
   wayland.windowManager.hyprland.enable = true;
