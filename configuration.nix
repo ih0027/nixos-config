@@ -147,7 +147,7 @@ environment.systemPackages = with pkgs; [
 
     echo "Running NixOS Rebuild..."
     if sudo nixos-rebuild switch -I nixos-config=./configuration.nix; then
-      echo "Rebuild successful! Committing changes..."
+      echo "Committing changes..."
       
       # Extract the active generation number (e.g., "generation 42")
       current_gen=$(nixos-rebuild list-generations | grep current | awk '{print "Gen " $1}')
@@ -164,7 +164,7 @@ environment.systemPackages = with pkgs; [
           if ! git diff --cached --quiet; then
             git commit -m "$current_gen ($timestamp)"
           else
-            echo "No changes detected. Skipping regular commit."
+            echo "No changes detected. Skipping commit."
           fi
           ;;
       esac
