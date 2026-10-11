@@ -2,16 +2,14 @@
 { pkgs, ... }: {
   imports = [
     ./modules/waybar.nix
+    ./modules/starship.nix
   ];
   
   home.stateVersion = "25.11";
 
   home.packages = with pkgs; [  ];
 
-  programs.starship = {
-  enable = true;
-  enableFishIntegration = true;
-};
+  
 
 
   # programs.git = {
