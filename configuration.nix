@@ -75,6 +75,13 @@ boot.lanzaboote = {
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
 
+  #Pipewire audio stuff
+  services.pipewire = {
+  enable = true;
+  alsa.enable = true;
+  pulse.enable = true;
+};
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."ihershhorn" = {
     isNormalUser = true;
