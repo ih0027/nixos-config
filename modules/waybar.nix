@@ -59,7 +59,7 @@ in
         "tray" = {
           format = "{icon}";
           tooltip = true;
-          icon-size = 14; /* Shrunk from 18 to fit the thinner bar layout */
+          icon-size = 18;
           spacing = 0;
         };
 
@@ -222,27 +222,25 @@ in
       #network,
       #cpu,
       #memory,
-      #disk,
-      #custom-airpods,
       #tray {
           color: @text;
-          padding: 1px 8px;   /* Decreased padding top/bottom from 4px to 1px */
-          margin: 2px 3px;    /* Decreased margin top/bottom from 4px to 2px */
-          border-radius: 6px; /* Slightly sharpened corner radius to fit thin structure */
+          padding: 4px 12px;
+          margin: 4px 3px;
+          border-radius: 10px;
       }
 
       /* ---------- workspaces ---------- */
 
       #workspaces {
-          padding: 1px 4px;
+          padding: 2px 6px;
       }
 
       #workspaces button {
-          padding: 1px 4px;
-          margin: 1px;
-          border-radius: 4px;
+          padding: 2px 8px;
+          margin: 2px;
+          border-radius: 8px;
           color: @subtext1;
-          font-size: 11px; /* Crucial: Changed from 20px to 11px to match global text and lower heights */
+          font-size: 20px;
           transition: all 0.2s ease-in-out;
       }
 
@@ -318,7 +316,7 @@ in
       /* ---------- tray ---------- */
 
       #tray {
-          padding: 1px 6px;
+          padding: 2px 10px;
       }
 
       #tray > .passive {
@@ -327,14 +325,15 @@ in
 
       #tray > .needs-attention {
           background-color: @red;
-          border-radius: 4px;
+          border-radius: 8px;
       }
 
       #custom-airpods {
         background-image: url("${airpodsIcon}"); 
         background-repeat: no-repeat;
         background-position: left center;
-        background-size: 13px 13px; /* Shrunk image scale down from 18px to prevent bar stretching */
+        background-size: 18px 18px; 
+        padding-left: 24px; 
       }
     '';
   };
