@@ -59,7 +59,7 @@ in
         "tray" = {
           format = "{icon}";
           tooltip = true;
-          icon-size = 18;
+          icon-size = 14; /* Reduced from 18 to match thinner profile */
           spacing = 0;
         };
 
@@ -176,7 +176,7 @@ in
       * {
           all: unset;
           font-family: "JetBrainsMono Nerd Font";
-          font-size: 11px;
+          font-size: 13px; /* Changed from 15px to 13px */
       }
 
       window#waybar {
@@ -222,25 +222,27 @@ in
       #network,
       #cpu,
       #memory,
+      #disk,
+      #custom-airpods,
       #tray {
           color: @text;
-          padding: 4px 12px;
-          margin: 4px 3px;
-          border-radius: 10px;
+          padding: 0px 8px;   /* Reduced vertical padding to 0px */
+          margin: 1px 3px;    /* Reduced vertical margin to 1px */
+          border-radius: 6px; /* Sharper corners to better look with thin dimensions */
       }
 
       /* ---------- workspaces ---------- */
 
       #workspaces {
-          padding: 2px 6px;
+          padding: 0px 4px;
       }
 
       #workspaces button {
-          padding: 2px 8px;
-          margin: 2px;
-          border-radius: 8px;
+          padding: 0px 4px;
+          margin: 1px;
+          border-radius: 4px;
           color: @subtext1;
-          font-size: 20px;
+          font-size: 13px; /* Drastically reduced from 20px to 13px to stop bar vertical stretch */
           transition: all 0.2s ease-in-out;
       }
 
@@ -316,7 +318,7 @@ in
       /* ---------- tray ---------- */
 
       #tray {
-          padding: 2px 10px;
+          padding: 0px 6px;
       }
 
       #tray > .passive {
@@ -325,15 +327,14 @@ in
 
       #tray > .needs-attention {
           background-color: @red;
-          border-radius: 8px;
+          border-radius: 4px;
       }
 
       #custom-airpods {
         background-image: url("${airpodsIcon}"); 
         background-repeat: no-repeat;
         background-position: left center;
-        background-size: 18px 18px; 
-        padding-left: 24px; 
+        background-size: 14px 14px; /* Reduced from 18px to fit the 13px tall line height */
       }
     '';
   };
