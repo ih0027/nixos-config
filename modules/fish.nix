@@ -14,8 +14,8 @@
   # Scripting, conditional logic, and functions
   # NixOS wraps this inside an 'if status is-interactive' block automatically!
   interactiveShellInit = ''
-    # No greeting
-    set fish_greeting ""
+    function fish_greeting
+    end
 
     # Starship integration
     # function starship_transient_prompt_func
