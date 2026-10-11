@@ -128,7 +128,7 @@ environment.systemPackages = with pkgs; [
     hyprpaper   #Wallpaper
 
     #Web
-    firefox
+    floorp-bin
 
     #Development
     git
