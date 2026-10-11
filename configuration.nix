@@ -87,18 +87,12 @@ programs.hyprland = {
 
    #Enable xwayland support
     xwayland.enable = true;
-    withUWSM = true;
+    withUWSM = true; #TODO possibly re-enable if I can figure it out 
  };
 
 environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
 };
-
-#Add a shell alias to automate rebuilding
-environment.shellAliases = {
-  nix-switch = "sudo nixos-rebuild switch -I nixos-config=$HOME/nixos-config/configuration.nix";
-};
-
 
 #home manager config
 home-manager.useGlobalPkgs = true;
@@ -116,6 +110,8 @@ environment.systemPackages = with pkgs; [
    #Packages for desktop environment
     kitty
     rofi
+    nemo
+    hyprlauncher
 
     grim   #Screen capture tool
     slurp    #Region selector for screenshots
@@ -123,7 +119,7 @@ environment.systemPackages = with pkgs; [
     mako  #Notification daemon
     libnotify  #Sends notifications to mako
 
-    wireplumber  #Audio manager
+    playerctl  #Audio manager
     brightnessctl #Brightness manager
     hyprpaper   #Wallpaper
 
@@ -133,6 +129,42 @@ environment.systemPackages = with pkgs; [
     #Development
     git
     vscode
+    nixfmt
+
+    #Work
+    libreoffice
+
+
+    #Command to automate rebuilding
+    (writeShellScriptBin "nix-switch" ''
+    # Navigate to your config directory
+    cd "$HOME/nixos-config" || exit 1
+
+    # Check argument for stability status
+    case "$1" in
+      stable|--stable|-s)
+        stability_note="[STABLE]"
+        ;;
+      *)
+        stability_note="[Update]"
+        ;;
+    esac
+
+    echo "Running NixOS Rebuild..."
+    if sudo nixos-rebuild switch -I nixos-config=./configuration.nix; then
+      echo "Rebuild successful! Committing changes..."
+      
+      # Extract the active generation number (e.g., "generation 42")
+      current_gen=$(nixos-rebuild list-generations | grep current | awk '{print "Gen " $1}')
+      timestamp=$(date '+%Y-%m-%d %H:%M')
+      
+      git add .
+      git commit -m "$stability_note - $current_gen ($timestamp)"
+    else
+      echo "Rebuild failed. Commit aborted."
+      exit 1
+    fi
+  '')
  ];
 
 programs.nix-ld.enable = true;
@@ -145,6 +177,11 @@ programs.nix-ld.libraries = with pkgs; [
 #Enable fingerprint login
 services.fprintd.enable = true;
 
+#Enable other packages
+programs.nm-applet.enable = true;
+
+#Config for nemo
+services.gvfs.enable = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
