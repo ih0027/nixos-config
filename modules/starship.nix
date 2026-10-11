@@ -3,7 +3,6 @@
 
   programs.starship = {
   enable = false;
-  enableFishIntegration = false; 
   
   # Configuration options translated from starship.toml
   settings = {
