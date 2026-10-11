@@ -145,16 +145,6 @@ environment.systemPackages = with pkgs; [
     # Navigate to your config directory
     cd "$HOME/nixos-config" || exit 1
 
-    # Check argument for stability status
-    case "$1" in
-      stable|--stable|-s)
-        stability_note="[STABLE] - "
-        ;;
-      *)
-        stability_note=""
-        ;;
-    esac
-
     echo "Running NixOS Rebuild..."
     if sudo nixos-rebuild switch -I nixos-config=./configuration.nix; then
       echo "Rebuild successful! Committing changes..."
@@ -164,7 +154,20 @@ environment.systemPackages = with pkgs; [
       timestamp=$(date '+%Y-%m-%d %H:%M')
       
       git add .
-      git commit -m "$stability_note$current_gen ($timestamp)"
+
+      # Check argument for stability status
+      case "$1" in
+        stable|--stable|-s)
+          git commit --allow-empty -m "[STABLE] - $current_gen ($timestamp)"
+          ;;
+        *)
+          if ! git diff --cached --quiet; then
+            git commit -m "$current_gen ($timestamp)"
+          else
+            echo "No changes detected. Skipping regular commit."
+          fi
+          ;;
+      esac
     else
       echo "Rebuild failed. Commit aborted."
       exit 1
