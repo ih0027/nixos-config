@@ -8,9 +8,12 @@
   
   home.stateVersion = "25.11";
 
-  home.packages = with pkgs; [  ];
+  home.packages = with pkgs; [ 
+    font-awesome
+   ];
 
-  
+  fonts.fontconfig.enable = true;
+
 
 
   # programs.git = {
