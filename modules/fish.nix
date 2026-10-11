@@ -2,6 +2,13 @@
   programs.fish = {
   enable = true;
 
+  #Auto launch hyprland
+  loginShellInit = ''
+    if test -z "$DISPLAY" -a "$XDG_VTNR" = 1
+      exec Hyprland
+    fi
+  '';
+
   # Native Key-Value Aliases (Nix automatically generates these safely)
   shellAliases = {
     clear = "printf '\\033[2J\\033[3J\\033[1;1H'";
