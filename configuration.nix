@@ -135,6 +135,7 @@ environment.systemPackages = with pkgs; [
     git
     vscode
     nixfmt
+    python3
 
     #School
     libreoffice
