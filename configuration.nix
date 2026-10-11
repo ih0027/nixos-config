@@ -94,6 +94,10 @@ environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
 };
 
+#Enable fish
+programs.fish.enable = true;
+users.users.ihershhorn.shell = pkgs.fish;
+
 #home manager config
 home-manager.useGlobalPkgs = true;
 home-manager.useUserPackages = true;
