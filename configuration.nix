@@ -131,8 +131,9 @@ environment.systemPackages = with pkgs; [
     vscode
     nixfmt
 
-    #Work
+    #School
     libreoffice
+    gcc
 
 
     #Command to automate rebuilding
