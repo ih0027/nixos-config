@@ -128,6 +128,7 @@ environment.systemPackages = with pkgs; [
     libnotify  #Sends notifications to mako
 
     playerctl  #Audio manager
+    pavucontrol #More audio management
     brightnessctl #Brightness manager
     hyprpaper   #Wallpaper
 
