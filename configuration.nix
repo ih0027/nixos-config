@@ -43,6 +43,9 @@ boot.lanzaboote = {
   # Enable networking
   networking.networkmanager.enable = true;
 
+  #Enable hardware network acceleration
+  hardware.graphics.enable = true;
+
   # Set your time zone.
   time.timeZone = "America/New_York";
 
@@ -140,7 +143,6 @@ environment.systemPackages = with pkgs; [
       # select Python packages here
       dbus-python
       openssl
-      certifi
     ]))
 
     #School
@@ -237,6 +239,13 @@ nix.gc = {
   dates = "weekly";
   options = "--delete-older-than 30d";
 };
+
+#Configure swap and hybernation
+swapDevices = [{
+  device = "/var/lib/swapfile";
+  size = 32 * 1024;
+}];
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   # environment.systemPackages = with pkgs; [
