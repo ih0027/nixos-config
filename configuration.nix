@@ -137,7 +137,7 @@ environment.systemPackages = with pkgs; [
     nixfmt
     (pkgs.python3.withPackages (python-pkgs: with python-pkgs; [
       # select Python packages here
-      dbus
+      dbus-python
     ]))
 
     #School
