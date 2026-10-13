@@ -165,6 +165,8 @@ environment.systemPackages = with pkgs; [
     libreoffice
     gcc
 
+    #Fun
+    steam
 
     #Command to automate rebuilding
     (writeShellScriptBin "nix-switch" ''
