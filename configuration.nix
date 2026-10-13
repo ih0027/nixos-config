@@ -157,6 +157,7 @@ environment.systemPackages = with pkgs; [
       dbus-python
       openssl
     ]))
+    direnv
 
     #School
     libreoffice
