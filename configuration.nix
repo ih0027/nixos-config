@@ -45,6 +45,7 @@ boot.lanzaboote = {
 
   #Enable hardware network acceleration
   hardware.graphics.enable = true;
+  hardware.graphics.enable32Bit = true; # Required for 32-bit Steam and Proton games
 
   # Set your time zone.
   time.timeZone = "America/New_York";
@@ -272,6 +273,8 @@ programs.direnv = {
   enable = true;
   nix-direnv.enable = true;
 };
+
+
 
 
   # List packages installed in system profile.
