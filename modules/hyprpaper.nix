@@ -3,10 +3,10 @@
 let
   # Define your remote wallpapers here
   wallpaper1 = pkgs.fetchurl {
-    url = "https://4kwallpapers.com/images/walls/thumbs_3t/9621.jpg";
+    url = "https://cdn.bingwalls.com/bing-wallpapers/GrizzlySwim_landscape.jpg";
     # You must provide a hash so Nix can verify the download. 
     # You can temporarily use lib.fakeHash or lib.fakeSha256 to find the correct hash.
-    hash = "sha256-EMVVUzcr/fw20VQAwqch+51AwDcQaIqKzyrbvI9J0O8="; 
+    hash = "sha256-muwFe/e2dfFJlvFzOpXRX6Yb0BPyuDYLz6OyKyGIsPU="; 
   };
 
 #  wallpaper2 = pkgs.fetchurl {
