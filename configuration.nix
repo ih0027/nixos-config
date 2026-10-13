@@ -274,6 +274,9 @@ programs.direnv = {
   nix-direnv.enable = true;
 };
 
+#Steam stuff
+programs.steam.gamescopeSession.enable = true;
+programs.gamescope.enable = true; 
 
 
 
