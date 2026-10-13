@@ -4,6 +4,7 @@
     ./modules/waybar.nix
     ./modules/starship.nix
     ./modules/fish.nix
+    ./modules/hyprpaper.nix
   ];
   
   home.stateVersion = "25.11";

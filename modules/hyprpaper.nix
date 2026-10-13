@@ -6,7 +6,7 @@ let
     url = "https://4kwallpapers.com/images/walls/thumbs_3t/9621.jpg";
     # You must provide a hash so Nix can verify the download. 
     # You can temporarily use lib.fakeHash or lib.fakeSha256 to find the correct hash.
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; 
+    hash = "sha256-EMVVUzcr/fw20VQAwqch+51AwDcQaIqKzyrbvI9J0O8="; 
   };
 
 #  wallpaper2 = pkgs.fetchurl {
