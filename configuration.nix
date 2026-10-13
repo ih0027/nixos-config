@@ -266,6 +266,12 @@ systemd.sleep.settings.Sleep = {
   HibernateDelaySec = "1h";
 };
 
+programs.direnv = {
+  enable = true;
+  nix-direnv.enable = true;
+};
+
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   # environment.systemPackages = with pkgs; [
