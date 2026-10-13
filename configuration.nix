@@ -158,6 +158,8 @@ environment.systemPackages = with pkgs; [
       openssl
     ]))
     direnv
+    gnumake
+    gdb
 
     #School
     libreoffice
