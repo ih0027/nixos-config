@@ -278,6 +278,16 @@ programs.direnv = {
 programs.steam.gamescopeSession.enable = true;
 programs.gamescope.enable = true; 
 
+#Scroll direction
+# Enable libinput driver
+services.libinput.enable = true;
+
+# Enable natural (reverse) scrolling for touchpads
+services.libinput.touchpad.naturalScrolling = true;
+
+# Optional: Enable natural scrolling for standard mice as well
+services.libinput.mouse.naturalScrolling = true;
+
 
 
   # List packages installed in system profile.
