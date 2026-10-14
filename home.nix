@@ -394,6 +394,13 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+--Cursor config
+env = HYPRCURSOR_THEME,Bibata-Modern-Classic
+env = HYPRCURSOR_SIZE,24
+env = XCURSOR_THEME,Bibata-Modern-Classic
+env = XCURSOR_SIZE,24
+
   '';
 
 } 
