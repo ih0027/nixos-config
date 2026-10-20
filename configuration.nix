@@ -124,6 +124,7 @@ environment.systemPackages = with pkgs; [
     sbctl #Used for secure boot config    
     lon
     eza #ls replacement
+    dig
 
     #Used to configure hyprland from configuration.nix
     home-manager

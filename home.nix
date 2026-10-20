@@ -17,6 +17,15 @@
 
   fonts.fontconfig.enable = true;
 
+  #Cursor config
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+    name = "Bibata-Modern-Classic";
+    package = pkgs.bibata-cursors; # Installs the package automatically
+    size = 24;
+  };
+
 
 
   # programs.git = {
