@@ -147,7 +147,6 @@ environment.systemPackages = with pkgs; [
     hyprpaper   #Wallpaper
 
     #Web
-    floorp-bin
     librewolf
 
     #Development
