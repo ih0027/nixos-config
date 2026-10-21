@@ -148,6 +148,7 @@ environment.systemPackages = with pkgs; [
 
     #Web
     floorp-bin
+    librewolf
 
     #Development
     git
@@ -284,7 +285,7 @@ programs.gamescope.enable = true;
 services.libinput.enable = true;
 
 # Enable natural (reverse) scrolling for touchpads
-services.libinput.touchpad.naturalScrolling = true;
+services.libinput.touchpad.naturalScrolling = false;
 
 # Optional: Enable natural scrolling for standard mice as well
 services.libinput.mouse.naturalScrolling = true;
