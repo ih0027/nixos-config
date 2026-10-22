@@ -361,6 +361,10 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Pull up rofi calculator
 hl.bind(mainMod .. " + equal ", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match -no-sort"))
 
+-- Sleep keybinds
+hl.bind(mainMod .. " + Home ", hl.dsp.exec_cmd("systemctl suspend"))
+hl.bind(mainMod .. " + End ", hl.dsp.exec_cmd("hyprlock"))
+
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
