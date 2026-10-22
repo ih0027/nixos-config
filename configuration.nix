@@ -14,6 +14,8 @@ in
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+
+      #Include config file modules
       ./configModules/dnscrypt.nix
       
 	<home-manager/nixos>
