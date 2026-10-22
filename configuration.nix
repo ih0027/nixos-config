@@ -131,7 +131,6 @@ environment.systemPackages = with pkgs; [
 
    #Packages for desktop environment
     kitty
-    rofi
     nemo
     hyprlauncher
 
