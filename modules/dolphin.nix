@@ -10,8 +10,9 @@
     kdePackages.ffmpegthumbs               # Video thumbnails
     
     # Optional but highly recommended additions:
-    # kdePackages.ark                      # Extraction / compression integration
-    # kdePackages.gwenview                 # Native KDE image viewer
+    kdePackages.ark                      # Extraction / compression integration
+    kdePackages.gwenview                 # Native KDE image viewer
+    pipewire
   ];
 
   # 2. Set environment variables so Qt6 apps scale and style correctly in Hyprland
