@@ -27,9 +27,14 @@
         "Temperature" 
       ];
       
-      # Configure the Disk indicator format explicitly to percentage
+      # Set Memory format to display used/total GB
+      memory = {
+        format = "Fraction";
+      };
+
+      # Set Disk format to display used/total GB
       disk = {
-        format = "Percentage";
+        format = "Fraction";
       };
     };
 
