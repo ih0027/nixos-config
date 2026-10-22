@@ -138,13 +138,13 @@ environment.systemPackages = with pkgs; [
     grim   #Screen capture tool
     slurp    #Region selector for screenshots
     wl-clipboard  #Terminal clipboard manager
-    #mako  #Notification daemon
     libnotify  #Sends notifications to mako
 
     playerctl  #Audio manager
     pavucontrol #More audio management
     brightnessctl #Brightness manager
     hyprpaper   #Wallpaper
+    hyprlock # Manages lock screen
 
     #Web
     librewolf
@@ -291,6 +291,9 @@ services.libinput.mouse.naturalScrolling = true;
 
 #Required for ashell to read power info
 services.upower.enable = true;
+
+#Required for hyprlock
+security.pam.services.hyprlock = {};
 
 
 

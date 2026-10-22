@@ -19,12 +19,15 @@
   });
 
   programs.ashell.settings = {
+    enable_esc_key = true;
+
     modules = {
       center = [ "Window Title" ];
       left = [ "Workspaces" ];
       right = [
         "SystemInfo"
-        [ "Tempo" "Privacy" "Settings" "Notifications" ]
+        "MediaPlayer"
+        [ "Tray" "Tempo" "Privacy" "Settings" ]
       ];
     };
 
@@ -34,6 +37,8 @@
         "Memory"
         { Disk = "/"; }
         "Temperature"
+        "DownloadSpeed"
+        "UploadSpeed"
       ];
 
       memory.format = "Fraction";
@@ -44,6 +49,7 @@
       indicators = [ "Battery" "Bluetooth" "Network" "Audio" ];
       battery_format = "Percentage";
       hibernate_cmd = "systemctl hibernate";
+      lock_cmd = "hyprlock";
     };
 
     workspaces.visibility_mode = "MonitorSpecific";
