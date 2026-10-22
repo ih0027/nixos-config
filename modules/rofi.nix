@@ -4,6 +4,7 @@ let
   # Your list of files in the [[url, hash]] format
   fileList = [
     [ "https://github.com/newmanls/rofi-themes-collection/raw/refs/heads/master/themes/spotlight-dark.rasi" "sha256-z+ZM0oTo2Lym0a4xReAPArdQKtpwPk9FDMnuCh57ZMI=" ]
+    [ "https://github.com/newmanls/rofi-themes-collection/raw/refs/heads/master/themes/rounded-gray-dark.rasi" "sha256-Xv0PN5tP7/WDPl47HEz23XtdednpksTRPkOggb+/x0w="]
   ];
 
   # Define the folder inside your home directory where files should go
@@ -35,5 +36,6 @@ in
   # Rofi configuration block
   programs.rofi = {
     enable = true;
+    #theme = 
   };
 }
