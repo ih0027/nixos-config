@@ -309,6 +309,8 @@ xdg.portal = {
   extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
 };
 
+#Make home manager auto back up
+  home-manager.backupFileExtension = "bak";
 
 
 

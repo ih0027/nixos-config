@@ -9,6 +9,7 @@
     ./modules/dolphin.nix
     ./modules/kanshi.nix # Handles monitor switching when docked
     ./modules/panel-watcher.nix
+    ./modules/rofi.nix
   ];
   
   home.stateVersion = "25.11";
@@ -30,7 +31,6 @@
     package = pkgs.bibata-cursors; # Installs the package automatically
     size = 24;
   };
-
 
 
   # programs.git = {
