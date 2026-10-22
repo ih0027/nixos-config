@@ -27,14 +27,14 @@
         "Temperature" 
       ];
       
-      # Set Memory format to display used/total GB
-      memory = {
-        format = "Fraction";
+      # Correct format key name for Disk
+      disk = {
+        display_type = "Fraction";
       };
 
-      # Set Disk format to display used/total GB
-      disk = {
-        format = "Fraction";
+      # Set Memory to display using the GiB amount format
+      memory = {
+        display_type = "Amount";
       };
     };
 
