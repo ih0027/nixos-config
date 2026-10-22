@@ -1,21 +1,30 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 {
   programs.ashell.enable = true;
+
+  programs.ashell.package = pkgs.ashell.overrideAttrs (old: rec {
+    version = "0.10.0";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "MalpenZibo";
+      repo = "ashell";
+      rev = version;
+      hash = "sha256-1ci09G9qQCAmYnERtd1Pm2hZPEL0AMuYF7B9AlnnfbE=";
+    };
+
+    cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+      inherit src;
+      hash = "sha256-yuj74sMsL1c0vLEb0iyXTJYUw0rH7bJdxJRVVpPCkf0=";
+    };
+  });
+
   programs.ashell.settings = {
     modules = {
-      center = [
-        "Window Title"
-      ];
-      left = [
-        "Workspaces"
-      ];
+      center = [ "Window Title" ];
+      left = [ "Workspaces" ];
       right = [
         "SystemInfo"
-        [
-          "Tempo"
-          "Privacy"
-          "Settings"
-        ]
+        [ "Tempo" "Privacy" "Settings" ]
       ];
     };
 
@@ -31,8 +40,6 @@
       disk.format = "Fraction";
     };
 
-    workspaces = {
-      visibility_mode = "MonitorSpecific";
-    };
+    workspaces.visibility_mode = "MonitorSpecific";
   };
 }
