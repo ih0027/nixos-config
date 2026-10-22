@@ -4,23 +4,21 @@ let
   jq = "${pkgs.jq}/bin/jq";
 
   watcher = pkgs.writeShellScript "panel-watcher" ''
-    sock="$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
+  sock="$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
 
-    ${pkgs.socat}/bin/socat -U - "UNIX-CONNECT:$sock" | while read -r line; do
-      case "$line" in
-        monitorremoved*)
-          # Count outputs that aren't the laptop panel
-          externals=$(timeout 2 ${hyprctl} monitors -j 2>/dev/null \
-            | ${jq} '[.[] | select(.name | startswith("eDP") | not)] | length')
-          if [ "''${externals:-0}" -eq 0 ]; then
-            echo "external gone, re-enabling eDP-1"
-            timeout 5 ${hyprctl} keyword monitor "eDP-1,preferred,auto,1"
-            timeout 5 ${hyprctl} dispatch dpms on eDP-1
-          fi
-          ;;
-      esac
-    done
-  '';
+  ${pkgs.socat}/bin/socat -U - "UNIX-CONNECT:$sock" | while read -r line; do
+    case "$line" in
+      "monitorremoved>>"*)
+        externals=$(timeout 2 ${hyprctl} monitors -j 2>/dev/null \
+          | ${jq} '[.[] | select(.name | startswith("eDP") | not)] | length')
+        if [ "''${externals:-0}" -eq 0 ]; then
+          echo "external gone, re-enabling eDP-1"
+          timeout 5 ${hyprctl} eval "hl.monitor({ output = 'eDP-1', mode = 'preferred', position = 'auto', scale = '1' })"
+        fi
+        ;;
+    esac
+  done
+'';
 in
 {
   systemd.user.services.panel-watcher = {
