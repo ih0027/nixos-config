@@ -14,6 +14,7 @@ in
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./configModules/dnscrypt.nix
       
 	<home-manager/nixos>
 	lanzaboote.nixosModules.lanzaboote
