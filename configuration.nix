@@ -310,7 +310,7 @@ xdg.portal = {
 };
 
 #Make home manager auto back up
-  home-manager.backupFileExtension = "bak";
+home-manager.backupFileExtension = "bak";
 
 
 
