@@ -234,6 +234,14 @@ environment.systemPackages = with pkgs; [
     exit 1
   fi
 '')
+
+#Command to automate cleaning up and removing old generations
+  (writeShellScriptBin "nix-cleanup" ''
+    #delete old generations
+    nix-env --profile /nix/var/nix/profiles/system --delete-generations +5
+    #Run garbage collection and remove old generations
+    nix-collect-garbage --delete-older-than 14d
+'')
  ];
 
 programs.nix-ld.enable = true;
