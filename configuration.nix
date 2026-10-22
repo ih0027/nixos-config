@@ -289,6 +289,9 @@ services.libinput.touchpad.naturalScrolling = false;
 # Optional: Enable natural scrolling for standard mice as well
 services.libinput.mouse.naturalScrolling = true;
 
+#Required for ashell to read power info
+services.upower.enable = true;
+
 
 
   # List packages installed in system profile.
