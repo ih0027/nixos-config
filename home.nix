@@ -358,6 +358,8 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
+-- Pull up rofi calculator
+hl.bind(mainMod .. " + equal ", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match -no-sort"))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
