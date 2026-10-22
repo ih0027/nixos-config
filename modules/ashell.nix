@@ -27,14 +27,12 @@
         "Temperature" 
       ];
       
-      # Correct format key name for Disk
-      disk = {
-        display_type = "Fraction";
+      memory = {
+        format = "Fraction";
       };
 
-      # Set Memory to display using the GiB amount format
-      memory = {
-        display_type = "Amount";
+      disk = {
+        format = "Fraction";
       };
     };
 
