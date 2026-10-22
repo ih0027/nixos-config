@@ -1,36 +1,32 @@
 { pkgs, ... }:
 let
   hyprctl = "${pkgs.hyprland}/bin/hyprctl";
-  jq = "${pkgs.jq}/bin/jq";
-
-  watcher = pkgs.writeShellScript "panel-watcher" ''
-  sock="$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
-
-  ${pkgs.socat}/bin/socat -U - "UNIX-CONNECT:$sock" | while read -r line; do
-    case "$line" in
-      "monitorremoved>>"*)
-        externals=$(timeout 2 ${hyprctl} monitors -j 2>/dev/null \
-          | ${jq} '[.[] | select(.name | startswith("eDP") | not)] | length')
-        if [ "''${externals:-0}" -eq 0 ]; then
-          echo "external gone, re-enabling eDP-1"
-          timeout 5 ${hyprctl} eval "hl.monitor({ output = 'eDP-1', mode = 'preferred', position = 'auto', scale = '1' })"
-        fi
-        ;;
-    esac
-  done
-'';
 in
 {
-  systemd.user.services.panel-watcher = {
-    Unit = {
-      Description = "Re-enable laptop panel when the external monitor is removed";
-      After = [ "hyprland-session.target" ];
-      PartOf = [ "hyprland-session.target" ];
-    };
-    Service = {
-      ExecStart = "${watcher}";
-      Restart = "on-failure";
-    };
-    Install.WantedBy = [ "hyprland-session.target" ];
+  services.kanshi = {
+    enable = true;
+    systemdTarget = "hyprland-session.target";
+
+    settings = [
+      {
+        profile = {
+          name = "docked";
+          outputs = [
+            { criteria = "eDP-1"; status = "enable"; scale = 1.0; position = "5000,0"; }
+            { criteria = "*"; status = "enable"; scale = 1.0; position = "0,0"; }
+          ];
+          exec = [ "${hyprctl} dispatch dpms off eDP-1" ];
+        };
+      }
+      {
+        profile = {
+          name = "undocked";
+          outputs = [
+            { criteria = "eDP-1"; status = "enable"; scale = 1.0; }
+          ];
+          exec = [ "${hyprctl} dispatch dpms on eDP-1" ];
+        };
+      }
+    ];
   };
 }

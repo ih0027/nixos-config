@@ -8,6 +8,7 @@
     ./modules/ashell.nix
     ./modules/dolphin.nix
     ./modules/kanshi.nix # Handles monitor switching when docked
+    ./modules/panel-watcher.nix
   ];
   
   home.stateVersion = "25.11";
