@@ -48,7 +48,6 @@
       bar = {
         surface = "solid";
         radius = "lg";
-        margin = "sm";
       };
 
       opacity = {
