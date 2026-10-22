@@ -69,7 +69,7 @@
       right = [
         "SystemInfo"
         "MediaPlayer"
-        [ "Tray" "Tempo" "Privacy" "Settings" ]
+        [ "Tray" "Tempo" "Privacy" "Settings" "Notifications" ]
       ];
     };
 
