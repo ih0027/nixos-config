@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  #Manages monitor switching when docked
+  # Manages monitor switching when docked
   services.kanshi = {
     enable = true;
     systemdTarget = "hyprland-session.target";
@@ -12,7 +12,7 @@
           name = "docked";
           outputs = [
             { criteria = "eDP-1"; status = "disable"; }
-            { criteria = "*"; status = "enable"; }
+            { criteria = "*"; status = "enable"; scale = 1.0; }
           ];
         };
       }
@@ -21,7 +21,7 @@
         profile = {
           name = "undocked";
           outputs = [
-            { criteria = "eDP-1"; status = "enable"; }
+            { criteria = "eDP-1"; status = "enable"; scale = 1.0; }
           ];
           exec = [ "${pkgs.hyprland}/bin/hyprctl reload" ];
         };
