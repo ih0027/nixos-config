@@ -1,7 +1,39 @@
 { config, pkgs, ... }: 
+
+let
+  # Your list of files in the [[url, hash]] format
+  fileList = [
+    [ "https://github.com/newmanls/rofi-themes-collection/raw/refs/heads/master/themes/spotlight-dark.rasi" "sha256-z+ZM0oTo2Lym0a4xReAPArdQKtpwPk9FDMnuCh57ZMI=" ]
+  ];
+
+  # Define the folder inside your home directory where files should go
+  targetFolder = ".config/rofi/themes";
+
+  # Helper function to convert a single URL/Hash pair into a Home Manager attribute
+  mkFileAttribute = pair:
+    let
+      url = builtins.elemAt pair 0;
+      sha256 = builtins.elemAt pair 1;
+      filename = builtins.baseNameOf url;
+    in
+    {
+      name = "${targetFolder}/${filename}";
+      value = {
+        source = pkgs.fetchurl {
+          inherit url sha256;
+        };
+      };
+    };
+
+  # Convert the list into an attribute set that home.file expects
+  downloadedFiles = builtins.listToAttrs (builtins.map mkFileAttribute fileList);
+in
 {
+  # Dynamically generated files merged here
+  home.file = downloadedFiles;
+
+  # Rofi configuration block
   programs.rofi = {
     enable = true;
-
   };
 }
