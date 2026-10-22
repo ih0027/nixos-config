@@ -28,7 +28,7 @@
       ];
       
       memory = {
-        format = "Fraction";
+        format = "Amount";
       };
 
       disk = {
