@@ -19,9 +19,14 @@
       ];
     };
     
-    # Configure SystemInfo properties separately here
     system_info = {
-      indicators = [ "Cpu" "Memory" "Disk" "Temperature" ];
+      # Use an attribute set for Disk, and strings for the other indicators
+      indicators = [ 
+        "Cpu" 
+        "Memory" 
+        { Disk = "/"; } 
+        "Temperature" 
+      ];
     };
 
     workspaces = {
