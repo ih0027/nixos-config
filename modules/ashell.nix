@@ -20,13 +20,17 @@
     };
     
     system_info = {
-      # Use an attribute set for Disk, and strings for the other indicators
       indicators = [ 
         "Cpu" 
         "Memory" 
         { Disk = "/"; } 
         "Temperature" 
       ];
+      
+      # Configure the Disk indicator format explicitly to percentage
+      disk = {
+        format = "Percentage";
+      };
     };
 
     workspaces = {
