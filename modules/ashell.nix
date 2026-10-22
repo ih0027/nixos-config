@@ -24,26 +24,17 @@
       visibility_mode = "MonitorSpecific";
     };
 
-    custom_modules = [
+    # Force explicit top-level TOML array table name: [[custom_module]]
+    "custom_module" = [
       {
         name = "CustomRAM";
-        # Emits a compact JSON string line every 5 seconds
-        listen_cmd = ''
-          while true; do 
-            free -g | awk '/Mem:/ {printf "{\"text\": \"   %.1f/%.1f GiB\"}\n", \$3, \$2}'; 
-            sleep 5; 
-          done
-        '';
+        # Standard one-line terminal stream with string escaped quotes
+        listen_cmd = "while true; do free -g | awk '/Mem:/ {printf \"{\\\"text\\\": \\\"   %.1f/%.1f GiB\\\"}\\n\", \\$3, \\$2}'; sleep 5; done";
       }
       {
         name = "CustomDisk";
-        # Emits a compact JSON string line every 30 seconds
-        listen_cmd = ''
-          while true; do 
-            df -h / | awk '/\// {printf "{\"text\": \"   %s/%s\"}\n", \$3, \$2}'; 
-            sleep 30; 
-          done
-        '';
+        # Standard one-line terminal stream with string escaped quotes
+        listen_cmd = "while true; do df -h / | awk '/\\// {printf \"{\\\"text\\\": \\\"   %s/%s\\\"}\\n\", \\$3, \\$2}'; sleep 30; done";
       }
     ];
   };
