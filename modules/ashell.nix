@@ -43,6 +43,7 @@
     settings = {
       indicators = [ "Battery" "Bluetooth" "Network" "Audio" ];
       battery_format = "Percentage";
+      hibernate_cmd = "systemctl hibernate";
     };
 
     workspaces.visibility_mode = "MonitorSpecific";
