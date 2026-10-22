@@ -25,19 +25,43 @@
     enable_esc_key = true;
 
     appearance = {
-      primary_color = "#7aa2f7";
-      success_color = "#9ece6a";
-      warning_color = "#e0af68";
-      danger_color = "#f7768e";
-      text_color = "#a9b1d6";
+      primary_color = "#8da2fb";
+      success_color = "#6ee7a8";
+      warning_color = "#f5c46b";
+      danger_color = "#f87171";
+      text_color = "#d4d8e0";
 
-      workspace_colors = [ "#7aa2f7" "#9ece6a" ];
+      workspace_colors = [ "#8da2fb" "#c8a2f8" ];
 
       background_color = {
-        base = "#1a1b26";
-        weak = "#24273a";
-        strong = "#414868";
+        base = "#0f1115";
+        weakest = "#13151a";
+        weaker = "#171a20";
+        weak = "#1c2027";
+        neutral = "#232831";
+        strong = "#2b313c";
+        stronger = "#353c49";
+        strongest = "#424a59";
+        text = "#e6e8ec";
       };
+
+      bar = {
+        surface = "solid";
+        radius = "lg";
+        margin = "sm";
+      };
+
+      opacity = {
+        default = 0.9;
+        bar = 0.88;
+        menu = 0.95;
+        osd = 0.9;
+        notifications = 0.95;
+      };
+
+      blur = "auto";
+
+      menu.backdrop = 0.25;
     };
 
     modules = {
