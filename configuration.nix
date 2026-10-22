@@ -295,6 +295,14 @@ services.upower.enable = true;
 #Required for hyprlock
 security.pam.services.hyprlock = {};
 
+#Required for dolphin
+# Put this in your system configuration.nix, NOT home.nix
+xdg.portal = {
+  enable = true;
+  extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+};
+
+
 
 
   # List packages installed in system profile.
