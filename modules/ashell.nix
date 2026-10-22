@@ -40,6 +40,11 @@
       disk.format = "Fraction";
     };
 
+    settings = {
+      indicators = [ "Battery" "Bluetooth" "Network" "Audio" ];
+      battery_format = "Percentage";
+    };
+
     workspaces.visibility_mode = "MonitorSpecific";
   };
 }
