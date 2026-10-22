@@ -42,5 +42,6 @@ in
   programs.rofi = {
     enable = true;
     theme = ".config/rofi/themes/rounded-gray-dark.rasi";
+    plugins = [ pkgs.rofi-calc ];
   };
 }
