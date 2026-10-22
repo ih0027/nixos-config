@@ -24,10 +24,6 @@
   programs.ashell.settings = {
     enable_esc_key = true;
 
-    osd = {
-      enable = true;
-    };
-
     appearance = {
       primary_color = "#8da2fb";
       success_color = "#6ee7a8";

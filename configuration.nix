@@ -136,6 +136,7 @@ environment.systemPackages = with pkgs; [
     kitty
     nemo
     hyprlauncher
+    swayosd
 
     grim   #Screen capture tool
     slurp    #Region selector for screenshots

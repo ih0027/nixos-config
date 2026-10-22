@@ -103,6 +103,7 @@ local menu        = "rofi -show drun"
 
    hl.exec_cmd("nm-applet")
    hl.exec_cmd("blueman-applet")
+   hl.exec_cmd("swayosd-server")
  end)
 
 
