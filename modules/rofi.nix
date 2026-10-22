@@ -30,8 +30,13 @@ let
   downloadedFiles = builtins.listToAttrs (builtins.map mkFileAttribute fileList);
 in
 {
-  # Dynamically generated files merged here
-  home.file = downloadedFiles;
+  # Place both the dynamic list and the explicit template inside the home.file block
+  home.file = downloadedFiles // {
+    "${targetFolder}/template/rounded-template.rasi".source = pkgs.fetchurl {
+      url = "https://github.com/newmanls/rofi-themes-collection/raw/refs/heads/master/themes/template/rounded-template.rasi";
+      sha256 = "sha256-145Dgz+b4cOWUgMD+uPH7FizEHZ5l+G+FduEn9cr82Y="; # Swap with pre-fetched hash
+    };
+  };
 
   # Rofi configuration block
   programs.rofi = {
