@@ -90,7 +90,7 @@ boot.lanzaboote = {
   users.users."ihershhorn" = {
     isNormalUser = true;
     description = "Isaac Hershhorn";
-    extraGroups = [ "networkmanager" "wheel" "input" "video" ];
+    extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
   };
 
@@ -314,6 +314,7 @@ xdg.portal = {
 
 #Make home manager auto back up
 home-manager.backupFileExtension = "bak";
+
 
 
   # List packages installed in system profile.
