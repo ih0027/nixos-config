@@ -138,7 +138,7 @@ environment.systemPackages = with pkgs; [
     grim   #Screen capture tool
     slurp    #Region selector for screenshots
     wl-clipboard  #Terminal clipboard manager
-    mako  #Notification daemon
+    #mako  #Notification daemon
     libnotify  #Sends notifications to mako
 
     playerctl  #Audio manager

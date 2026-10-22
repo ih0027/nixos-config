@@ -24,7 +24,7 @@
       left = [ "Workspaces" ];
       right = [
         "SystemInfo"
-        [ "Tempo" "Privacy" "Settings" ]
+        [ "Tempo" "Privacy" "Settings" "Notifications" ]
       ];
     };
 
