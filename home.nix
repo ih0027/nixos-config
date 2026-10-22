@@ -365,6 +365,7 @@ hl.bind(mainMod .. " + equal ", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-
 -- Sleep keybinds
 hl.bind(mainMod .. " + Home ", hl.dsp.exec_cmd("hyprlock & systemctl suspend"))
 hl.bind(mainMod .. " + End ", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + Insert ", hl.dsp.exec_cmd("systemctl hibernate"))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
