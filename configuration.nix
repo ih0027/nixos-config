@@ -90,7 +90,7 @@ boot.lanzaboote = {
   users.users."ihershhorn" = {
     isNormalUser = true;
     description = "Isaac Hershhorn";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "input" "video" ];
     packages = with pkgs; [];
   };
 
