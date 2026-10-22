@@ -2,6 +2,9 @@
 {
   programs.ashell.enable = true;
 
+  programs.ashell.systemd.enable = true;
+  programs.ashell.systemd.target = "hyprland-session.target";
+
   programs.ashell.package = pkgs.ashell.overrideAttrs (old: rec {
     version = "0.10.0";
 

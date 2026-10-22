@@ -1,7 +1,7 @@
 # /etc/nixos/home.nix
 { pkgs, ... }: {
   imports = [
-    ./modules/waybar.nix
+    #./modules/waybar.nix #Replaced waybar with ashell
     ./modules/starship.nix
     ./modules/fish.nix
     ./modules/hyprpaper.nix
