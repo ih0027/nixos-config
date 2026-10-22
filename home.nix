@@ -7,6 +7,7 @@
     ./modules/hyprpaper.nix
     ./modules/ashell.nix
     ./modules/dolphin.nix
+    ./modules/kanshi.nix # Handles monitor switching when docked
   ];
   
   home.stateVersion = "25.11";
