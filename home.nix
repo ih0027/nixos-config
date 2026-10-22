@@ -1,15 +1,22 @@
 # /etc/nixos/home.nix
 { pkgs, ... }: {
   imports = [
-    #./modules/waybar.nix #Replaced waybar with ashell
-    ./modules/starship.nix
-    ./modules/fish.nix
-    ./modules/hyprpaper.nix
-    ./modules/ashell.nix
-    ./modules/dolphin.nix
-    ./modules/kanshi.nix # Handles monitor switching when docked
-    ./modules/panel-watcher.nix
-    ./modules/rofi.nix
+    #Shell imports
+    ./modules/desktop-environment/shell/starship.nix
+    ./modules/desktop-environment/shell/fish.nix
+
+    #Util software imports
+    ./modules/desktop-environment/utils/dolphin.nix
+
+    #Imports to manage multi-monitor setups
+    ./modules/desktop-environment/multi-monitor/kanshi.nix # Handles monitor switching when docked
+    ./modules/desktop-environment/multi-monitor/panel-watcher.nix
+
+    #Imports for desktop
+    ./modules/desktop-environment/hyprpaper.nix
+    ./modules/desktop-environment/ashell.nix
+    ./modules/desktop-environment/rofi.nix
+    ./modules/desktop-environment/swayosd.nix
   ];
   
   home.stateVersion = "25.11";
