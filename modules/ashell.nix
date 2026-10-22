@@ -24,6 +24,22 @@
   programs.ashell.settings = {
     enable_esc_key = true;
 
+    appearance = {
+      primary_color = "#7aa2f7";
+      success_color = "#9ece6a";
+      warning_color = "#e0af68";
+      danger_color = "#f7768e";
+      text_color = "#a9b1d6";
+
+      workspace_colors = [ "#7aa2f7" "#9ece6a" ];
+
+      background_color = {
+        base = "#1a1b26";
+        weak = "#24273a";
+        strong = "#414868";
+      };
+    };
+
     modules = {
       center = [ "Window Title" ];
       left = [ "Workspaces" ];
