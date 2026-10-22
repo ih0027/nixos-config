@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   #Manages monitor switching when docked
   services.kanshi = {
@@ -23,6 +23,7 @@
           outputs = [
             { criteria = "eDP-1"; status = "enable"; }
           ];
+          exec = [ "${pkgs.hyprland}/bin/hyprctl reload" ];
         };
       }
     ];
