@@ -36,6 +36,6 @@ in
   # Rofi configuration block
   programs.rofi = {
     enable = true;
-    #theme = 
+    theme = ".config/rofi/themes/rounded-gray-dark.rasi";
   };
 }
