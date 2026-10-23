@@ -2,7 +2,7 @@
 {
 
   programs.starship = {
-  enable = true;
+  enable = false;
   
   # Configuration options translated from starship.toml
   settings = {
