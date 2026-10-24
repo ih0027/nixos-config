@@ -317,6 +317,9 @@ xdg.portal = {
 #Make home manager auto back up
 home-manager.backupFileExtension = "bak";
 
+#Used for usb drives
+services.udisks2.enable = true;
+
 
 
   # List packages installed in system profile.
