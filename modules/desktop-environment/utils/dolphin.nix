@@ -13,6 +13,8 @@
     kdePackages.ark                      # Extraction / compression integration
     kdePackages.gwenview                 # Native KDE image viewer
     pipewire
+    kdePackages.konsole
+    kdePackages.breeze-icons
   ];
 
   # 2. Set environment variables so Qt6 apps scale and style correctly in Hyprland
