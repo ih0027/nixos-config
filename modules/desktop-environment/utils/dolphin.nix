@@ -14,13 +14,19 @@
     kdePackages.gwenview                 # Native KDE image viewer
     pipewire
     kdePackages.konsole
-    kdePackages.breeze-icons
+    kdePackages.breeze-icons             # Provided here, but explicitly selected via session variables below
+    
+    # REQUIRED: Install Kvantum package so the qt theme backend exists
+    kdePackages.qtstyleplugin-kvantum    
   ];
 
-  # 2. Set environment variables so Qt6 apps scale and style correctly in Hyprland
+  # 2. Set environment variables so Qt6 apps scale, style, and find icons correctly in Hyprland
   home.sessionVariables = {
     QT_QPA_PLATFORM = "wayland;xcb";
     QT_AUTO_SCREEN_SCALE_FACTOR = "1";
+    
+    # FORCE Dolphin to look for the breeze icon pack
+    XDG_DATA_DIRS = "$XDG_DATA_DIRS:${pkgs.kdePackages.breeze-icons}/share";
   };
 
   # 3. Handle file associations and XDG settings
@@ -43,7 +49,7 @@
   # 4. Configure Qt styling so Dolphin doesn't look completely unstyled
   qt = {
     enable = true;
-    platformTheme.name = "kvantum"; # Or use "qtct" if you manage styling via qt6ct
+    platformTheme.name = "kvantum"; # Now works since kdePackages.qtstyleplugin-kvantum is in home.packages
     style.name = "kvantum";
   };
 }
