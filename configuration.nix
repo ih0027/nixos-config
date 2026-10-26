@@ -169,6 +169,8 @@ environment.systemPackages = with pkgs; [
     #School
     libreoffice
     gcc
+    hunspell
+    hunspellDicts.en-us
 
     #Fun
     steam
