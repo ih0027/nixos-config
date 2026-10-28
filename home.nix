@@ -10,7 +10,8 @@
 
     #Imports to manage multi-monitor setups
     ./modules/desktop-environment/multi-monitor/kanshi.nix # Handles monitor switching when docked
-    ./modules/desktop-environment/multi-monitor/panel-watcher.nix
+    #./modules/desktop-environment/multi-monitor/panel-watcher.nix
+    ./modules/desktop-environment/multi-monitor/hypr-monitor-manager.nix
 
     #Imports for desktop
     ./modules/desktop-environment/hyprpaper.nix
