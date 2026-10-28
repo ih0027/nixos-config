@@ -128,6 +128,7 @@ environment.systemPackages = with pkgs; [
     lon
     eza #ls replacement
     dig
+    jq # Used for multi monitor script
 
     #Used to configure hyprland from configuration.nix
     home-manager
