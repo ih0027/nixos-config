@@ -6,6 +6,7 @@
       #!/usr/bin/env bash
       set -e
 
+      # Fallback for Hyprland signature socket access
       if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
           export HYPRLAND_INSTANCE_SIGNATURE=$(ls -t /tmp/hypr/ 2>/dev/null | head -n 1)
       fi
@@ -13,114 +14,66 @@
       HYPRCTL="${pkgs.hyprland}/bin/hyprctl"
       JQ="${pkgs.jq}/bin/jq"
 
-      monitors_json=$($HYPRCTL monitors -j)
-      ids=($(echo "$monitors_json" | $JQ -r '. | sort_by(.x) | .[].id'))
+      # 1. Detect where the user is looking right now (Active Monitor)
+      active_monitor_id=$($HYPRCTL monitors -j | $JQ -r '.[] | select(.focused == true) | .id')
+      current_workspace_id=$($HYPRCTL monitors -j | $JQ -r '.[] | select(.focused == true) | .activeWorkspace.id')
 
-      function get_current_workspace() {
-          current_workspace=$($HYPRCTL monitors -j | $JQ ".[] | select(.id == $1 ) | .activeWorkspace.id")
-          echo "$current_workspace"
-      }
+      # 2. Get a unified, sorted unique list of ALL existing workspaces across ALL monitors
+      global_workspaces=($($HYPRCTL workspaces -j | $JQ -r '[.[] | .id] | unique | sort | .[]'))
 
-      function get_list_of_workspaces() {
-          # --- FIXED: Added sorting so workspaces line up numerically ---
-          workspaces=($($HYPRCTL workspaces -j | $JQ -r "[.[] | select(.monitorID == $1 ) | .id] | sort | .[]"))
-          echo "''${workspaces[@]}"
-      }
-
-      function findIndex() {
-          local target=$1
-          shift
-          local arr=("''$@")
-          local index=-1 
-
-          for i in "''${!arr[@]}"; do
-              if [[ "''${arr[$i]}" == "$target" ]]; then
-                  index=$i
-                  break
-              fi
-          done
-          echo $index
-      }
-
-      function findNextWorkspace() {
-          local monitor=$1
-          local workspaces=($(get_list_of_workspaces "''${monitor}"))
-          local current_workspace=$(get_current_workspace "''${monitor}")
-          local index=$(findIndex "$current_workspace" "''${workspaces[@]}")
-
-          if [[ $index -eq -1 ]]; then
-              echo "$current_workspace"
-              return 0
-          else
-              if [[ $index -eq $(( ''${#workspaces[@]} - 1 )) ]]; then
-                  local next_index=''${index}
-              else
-                  local next_index=$((index + 1))
-              fi
-              echo "''${workspaces[$next_index]}"
-              return 0
+      # Find index of the currently active workspace in our unified global array
+      target_idx=-1
+      for i in "''${!global_workspaces[@]}"; do
+          if [[ "''${global_workspaces[$i]}" == "$current_workspace_id" ]]; then
+              target_idx=$i
+              break
           fi
-      }
+      done
 
-      function findPreviousWorkspace() {
-          local monitor=$1
-          local workspaces=($(get_list_of_workspaces "''${monitor}"))
-          local current_workspace=$(get_current_workspace "''${monitor}")
-          local index=$(findIndex "$current_workspace" "''${workspaces[@]}")
+      # If current workspace isn't in the list for some reason, fallback to first
+      if [[ $target_idx -eq -1 ]]; then
+          target_idx=0
+      fi
 
-          if [[ $index -eq -1 ]]; then
-              echo "$current_workspace"
-              return 0
-          else
-              if [[ $index -eq 0 ]]; then
-                  local prev_index=''${index}
-              else
-                  local prev_index=$((index - 1))
-              fi
-              echo "''${workspaces[$prev_index]}"
-              return 0
-          fi
-      }
-
-      function findFirstWorkspace() {
-          local monitor=$1
-          local workspaces=($(get_list_of_workspaces "''${monitor}"))
-          echo "''${workspaces[0]}"
-      }
-
-      function findLastWorkspace() {
-          local monitor=$1
-          local workspaces=($(get_list_of_workspaces "''${monitor}"))
-          local last_idx=$(( ''${#workspaces[@]} - 1 ))
-          echo "''${workspaces[$last_idx]}"
-      }
-
-      function moveAllWorkspaces() {
-          local direction=$1
-
-          case "''${direction}" in
-            prev)  func=findPreviousWorkspace ;;
-            next)  func=findNextWorkspace ;;
-            last)  func=findLastWorkspace ;;
-            first) func=findFirstWorkspace ;;
-            *)     return 1 ;;
-          esac
-
-          for m in "''${ids[@]}"; do
-              local workspace=$(''${func} "$m")
-              if [ ! -z "$workspace" ]; then
-                  $HYPRCTL dispatch workspace "''${workspace}" > /dev/null
-              fi
-          done
-      }
-
+      # 3. Calculate destination index based on argument
+      total_workspaces=''${#global_workspaces[@]}
+      
       case "$1" in
-          prev)  moveAllWorkspaces prev ;;
-          next)  moveAllWorkspaces next ;;
-          last)  moveAllWorkspaces last ;;
-          first) moveAllWorkspaces first ;;
-          *)     echo "Usage: hypr-monitor-manager [prev|next|first|last]"; exit 1 ;;
+          next)
+              if [[ $target_idx -lt $((total_workspaces - 1)) ]]; then
+                  dest_idx=$((target_idx + 1))
+              else
+                  dest_idx=$target_idx # Clamp to upper bound
+              fi
+              ;;
+          prev)
+              if [[ $target_idx -gt 0 ]]; then
+                  dest_idx=$((target_idx - 1))
+              else
+                  dest_idx=0 # Clamp to lower bound
+              fi
+              ;;
+          first)
+              dest_idx=0
+              ;;
+          last)
+              dest_idx=$((total_workspaces - 1))
+              ;;
+          *)
+              echo "Usage: hypr-monitor-manager [prev|next|first|last]"
+              exit 1
+              ;;
       esac
+
+      dest_workspace=''${global_workspaces[$dest_idx]}
+
+      # 4. Dispatcher routine: Pull the workspace onto the active screen and focus it
+      if [ ! -z "$dest_workspace" ]; then
+          # Move the targeted workspace to the monitor you are currently viewing
+          $HYPRCTL dispatch moveworkspacetomonitor "$dest_workspace" "$active_monitor_id" > /dev/null
+          # Pull view focus onto it
+          $HYPRCTL dispatch workspace "$dest_workspace" > /dev/null
+      fi
     '')
   ];
 }
