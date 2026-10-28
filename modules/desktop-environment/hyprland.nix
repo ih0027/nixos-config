@@ -327,8 +327,8 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 -- Multi monitor keybinds
-hl.bind(mainMode .. " + page_up", hl.dsp.exec_cmd("hypr-monitor-manager next"))
-hl.bind(mainMode .. " + page_down", hl.dsp.exec_cmd("hypr-monitor-manager prev"))
+hl.bind(mainMod .. " + page_up", hl.dsp.exec_cmd("hypr-monitor-manager next"))
+hl.bind(mainMod .. " + page_down", hl.dsp.exec_cmd("hypr-monitor-manager prev"))
 
 -- Pull up rofi calculator
 hl.bind(mainMod .. " + equal ", hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match -no-sort"))
