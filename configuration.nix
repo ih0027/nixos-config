@@ -176,6 +176,7 @@ environment.systemPackages = with pkgs; [
     #Fun
     steam
     ryubing #ryujinx
+    asciiquarium
 
     #Command to automate rebuilding
     (writeShellScriptBin "nix-switch" ''
