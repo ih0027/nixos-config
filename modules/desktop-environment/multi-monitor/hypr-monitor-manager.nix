@@ -6,7 +6,6 @@
       #!/usr/bin/env bash
       set -e
 
-      # 1. Fix environment context for execution via shortcuts or systemd
       if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
           export HYPRLAND_INSTANCE_SIGNATURE=$(ls -t /tmp/hypr/ 2>/dev/null | head -n 1)
       fi
@@ -23,8 +22,8 @@
       }
 
       function get_list_of_workspaces() {
-          # Use raw format to avoid inner brackets breaking array reads
-          workspaces=($($HYPRCTL workspaces -j | $JQ -r ".[] | select(.monitorID == $1 ) | .id"))
+          # --- FIXED: Added sorting so workspaces line up numerically ---
+          workspaces=($($HYPRCTL workspaces -j | $JQ -r "[.[] | select(.monitorID == $1 ) | .id] | sort | .[]"))
           echo "''${workspaces[@]}"
       }
 
@@ -50,7 +49,7 @@
           local index=$(findIndex "$current_workspace" "''${workspaces[@]}")
 
           if [[ $index -eq -1 ]]; then
-              echo "$current_workspace" # Fallback to current if missing
+              echo "$current_workspace"
               return 0
           else
               if [[ $index -eq $(( ''${#workspaces[@]} - 1 )) ]]; then
@@ -92,7 +91,6 @@
       function findLastWorkspace() {
           local monitor=$1
           local workspaces=($(get_list_of_workspaces "''${monitor}"))
-          # --- FIXED: Corrected original bug here changing 'arr' to 'workspaces' ---
           local last_idx=$(( ''${#workspaces[@]} - 1 ))
           echo "''${workspaces[$last_idx]}"
       }
