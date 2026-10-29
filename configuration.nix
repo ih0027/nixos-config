@@ -163,6 +163,13 @@ environment.systemPackages = with pkgs; [
       # select Python packages here
       dbus-python
       openssl
+
+      #Pkgs for uwrt
+      opencv
+      numpy
+      torch
+      ultralytics
+      pyyaml
     ]))
     direnv
     gnumake
