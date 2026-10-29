@@ -152,6 +152,7 @@ environment.systemPackages = with pkgs; [
 
     #Web
     librewolf
+    chromium
 
     #Development
     git
