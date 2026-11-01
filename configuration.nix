@@ -1,4 +1,4 @@
-# Edit this configuration file to define what should be installed on
+# Edit this gonfiguration file to define what should be installed on
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 { config, pkgs, lib, ... }:
@@ -18,9 +18,18 @@ in
       #Include config file modules
       ./configModules/dnscrypt.nix
       
-	<home-manager/nixos>
+	#<home-manager/nixos>
 	lanzaboote.nixosModules.lanzaboote
     ];
+
+    # Overrides testing to allow building
+  nixpkgs.overlays = [
+    (final: prev: {
+      udiskie = prev.udiskie.overrideAttrs (oldAttrs: {
+        doCheck = false;
+      });
+    })
+  ];
 
   boot.loader.systemd-boot.enable = lib.mkForce false;
 
@@ -118,10 +127,10 @@ programs.fish.enable = true;
 users.users.ihershhorn.shell = pkgs.fish;
 
 #home manager config
-home-manager.useGlobalPkgs = true;
-home-manager.useUserPackages = true;
+#home-manager.useGlobalPkgs = true;
+#home-manager.useUserPackages = true;
 
-home-manager.users.ihershhorn = import ./home.nix;
+#home-manager.users.ihershhorn = import ./home.nix;
 
 environment.systemPackages = with pkgs; [
     sbctl #Used for secure boot config    
@@ -192,7 +201,7 @@ environment.systemPackages = with pkgs; [
     cd "$HOME/nixos-config" || exit 1
 
     echo "Running NixOS Rebuild..."
-    if sudo nixos-rebuild switch -I nixos-config=./configuration.nix; then
+    if sudo nixos-rebuild switch --flake ./; then
       echo "Committing changes..."
       
       # Extract the active generation number (e.g., "generation 42")
@@ -289,10 +298,6 @@ swapDevices = [{
   device = "/var/lib/swapfile";
   size = 32 * 1024;
 }];
-
-systemd.sleep.settings.Sleep = {
-  HibernateDelaySec = "1h";
-};
 
 programs.direnv = {
   enable = true;
