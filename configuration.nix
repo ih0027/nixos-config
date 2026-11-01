@@ -252,7 +252,7 @@ environment.systemPackages = with pkgs; [
   git reset --hard "$stable_commit" || exit 1
 
   echo "Rebuilding NixOS..."
-  if sudo nixos-rebuild switch -I nixos-config=./configuration.nix; then
+  if sudo nixos-rebuild switch --flake ./; then
     echo "Rollback successful"
   else
     echo "Rebuild failed. Your Git config is still at the stable commit."
