@@ -338,6 +338,9 @@ hl.bind(mainMod .. " + Home ", hl.dsp.exec_cmd("hyprlock & systemctl suspend"))
 hl.bind(mainMod .. " + End ", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + Insert ", hl.dsp.exec_cmd("systemctl hibernate"))
 
+-- Screenshot keybinds 
+hl.bing(" XF86SelectiveScreenshot ", hl.dsp.exec_cmd("grim -g "$(slurp)" - | swappy -f -"))
+
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------

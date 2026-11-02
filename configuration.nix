@@ -150,6 +150,7 @@ environment.systemPackages = with pkgs; [
 
     grim   #Screen capture tool
     slurp    #Region selector for screenshots
+    swappy # Editor for screenshots
     wl-clipboard  #Terminal clipboard manager
     libnotify  #Sends notifications to mako
 
