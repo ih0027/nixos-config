@@ -190,6 +190,7 @@ environment.systemPackages = with pkgs; [
     gcc
     hunspell
     hunspellDicts.en-us
+    corefonts
 
     #Fun
     steam
