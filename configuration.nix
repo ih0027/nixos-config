@@ -190,7 +190,6 @@ environment.systemPackages = with pkgs; [
     gcc
     hunspell
     hunspellDicts.en-us
-    corefonts
 
     #Fun
     steam
@@ -341,6 +340,12 @@ services.udisks2.enable = true;
 
 # Ensure system binaries like fish can be invoked by FHS-dependent apps
 services.envfs.enable = true; 
+
+#Install fonts
+
+fonts.packages = with pkgs; [
+  corefonts
+];
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
