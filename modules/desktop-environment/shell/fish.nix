@@ -44,7 +44,7 @@
         alias ssh 'kitten ssh'
     end
     #Display system info 
-    fastFetch
+    fastfetch
   '';
 };
 
