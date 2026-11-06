@@ -342,7 +342,6 @@ services.udisks2.enable = true;
 services.envfs.enable = true; 
 
 #Install fonts
-
 fonts.packages = with pkgs; [
   corefonts
 ];
