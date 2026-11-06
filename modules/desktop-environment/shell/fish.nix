@@ -43,6 +43,8 @@
     if test "$TERM" = "xterm-kitty"
         alias ssh 'kitten ssh'
     end
+    #Display system info 
+    fastFetch
   '';
 };
 

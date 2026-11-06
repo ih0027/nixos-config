@@ -195,6 +195,7 @@ environment.systemPackages = with pkgs; [
     steam
     ryubing #ryujinx
     asciiquarium
+    fastfetch
 
     #Command to automate rebuilding
     (writeShellScriptBin "nix-switch" ''
