@@ -18,6 +18,7 @@ in
       #Include config file modules
       ./configModules/dnscrypt.nix
       
+      
 	#<home-manager/nixos>
 	lanzaboote.nixosModules.lanzaboote
     ];
