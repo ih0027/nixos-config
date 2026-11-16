@@ -185,6 +185,7 @@ environment.systemPackages = with pkgs; [
     direnv
     gnumake
     gdb
+    just
 
     #School
     libreoffice
