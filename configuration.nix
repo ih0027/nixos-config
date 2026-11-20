@@ -186,6 +186,7 @@ environment.systemPackages = with pkgs; [
     gnumake
     gdb
     just
+    tree
 
     #School
     libreoffice
