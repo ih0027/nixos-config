@@ -19,6 +19,7 @@ My declarative, reproducible system configuration for NixOS managed via [Nix Fla
 │       └── utils/             # Used packages that require configuration 
 ├── configmodules/             # System-level modules (encrypted dns, flatpak)
 │   ├── uwrt/                  # Modules for underwater robotics development
+.
 ```
 
 ## Custom Commands 
